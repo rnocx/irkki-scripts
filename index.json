@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "scripts": [
+    {
+      "name": "autoreply",
+      "version": "1.1",
+      "description": "Answers !ping with pong, at most once every 10 seconds per buffer",
+      "permissions": [],
+      "hosts": [],
+      "path": "scripts/autoreply.lua",
+      "sha256": "53ee8c1e7a89072b3b8a5610074cbe6d61e64f19b68306f922ee37484a5d1a91"
+    },
+    {
+      "name": "hello",
+      "version": "1.1",
+      "description": "Adds /hello, which greets you in the current buffer",
+      "permissions": [],
+      "hosts": [],
+      "path": "scripts/hello.lua",
+      "sha256": "c07d60979f105c1d6a751bf343d2133a198d99a34e5ca3b59f5b8e33f35a9ccc"
+    },
+    {
+      "name": "hide-spam",
+      "version": "1.1",
+      "description": "Hides lines containing words from a list, and squeezes runs of spaces",
+      "permissions": [],
+      "hosts": [],
+      "path": "scripts/hide-spam.lua",
+      "sha256": "155259a63713cb9beaa550cfa8c4c0761f6b499c4160d1f3273e70acdaa6c133"
+    },
+    {
+      "name": "mention-log",
+      "version": "1.1",
+      "description": "Appends every line that mentions you to logs/mention-log/mentions.log",
+      "permissions": [
+        "log"
+      ],
+      "hosts": [],
+      "path": "scripts/mention-log.lua",
+      "sha256": "2774af59deb47fef5e67a941dcd12fca8ce92529568cbe18bedc0bfc1f930fba"
+    },
+    {
+      "name": "shrug",
+      "version": "1.2",
+      "description": "Typing the word shrug sends a shrug",
+      "permissions": [],
+      "hosts": [],
+      "path": "scripts/shrug.lua",
+      "sha256": "d68a6eb235d91b9ffef12f2233c02c7a042553f2c5b92ebd0b11bdfe97af709f"
+    },
+    {
+      "name": "slap",
+      "version": "1.1",
+      "description": "/slap nick: the classic trout. Add your own aliases in the table below",
+      "permissions": [],
+      "hosts": [],
+      "path": "scripts/slap.lua",
+      "sha256": "e4cfe0b74e91294755e1af0708989876e0be93c839f31fabdaef100d34657916"
+    },
+    {
+      "name": "urls",
+      "version": "1.1",
+      "description": "Collects every link you see in a read-only window. /urls opens it, /urls clear empties it",
+      "permissions": [],
+      "hosts": [],
+      "path": "scripts/urls.lua",
+      "sha256": "558df169da9b183873b86f94bdc92ba6c292fb3acec9d71171cecae153c3bf94"
+    },
+    {
+      "name": "weather",
+      "version": "1.1",
+      "description": "/weather [place] fetches a one-line forecast from wttr.in",
+      "permissions": [
+        "net"
+      ],
+      "hosts": [
+        "wttr.in"
+      ],
+      "path": "scripts/weather.lua",
+      "sha256": "89b2e00009a33a6e606669a2f046f0e1b92fe9ad18c1b086a56ab37368c025c4"
+    }
+  ]
+}
