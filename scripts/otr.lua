@@ -1,6 +1,6 @@
 --[[irkki
 name = "otr"
-version = "1.1"
+version = "1.2"
 description = "Controls OTR private conversations using Irkki's built-in encryption"
 permissions = ["encryption"]
 ]]
@@ -11,15 +11,15 @@ if type(irkki.otr) ~= "function" then
   error("otr needs an Irkki build with the irkki.otr API and an OTR backend")
 end
 
-local usage = "/otr start|status|verify <full fingerprint>|stop|off"
+local usage = "/otr start|status|verify <full fingerprint>|trust|stop|off"
 
 irkki.command("/otr", {
-  usage = "start|status|verify <full fingerprint>|stop|off",
-  summary = "Control OTR in the selected private query; off allows plaintext",
+  usage = "start|status|verify <full fingerprint>|trust|stop|off",
+  summary = "Control OTR in the selected private query; trust marks the shown fingerprint verified; off allows plaintext",
 }, function(args, ctx)
   local op, rest = args:match("^%s*(%S+)%s*(.-)%s*$")
   if not op then op, rest = "status", "" end
-  if op ~= "start" and op ~= "status" and op ~= "verify"
+  if op ~= "start" and op ~= "status" and op ~= "verify" and op ~= "trust"
       and op ~= "stop" and op ~= "off" then
     irkki.print(usage)
     return
