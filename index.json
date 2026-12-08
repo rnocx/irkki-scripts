@@ -40,6 +40,17 @@
       "sha256": "2774af59deb47fef5e67a941dcd12fca8ce92529568cbe18bedc0bfc1f930fba"
     },
     {
+      "name": "otr",
+      "version": "1.1",
+      "description": "Controls OTR private conversations using Irkki's built-in encryption",
+      "permissions": [
+        "encryption"
+      ],
+      "hosts": [],
+      "path": "scripts/otr.lua",
+      "sha256": "4d961bb7b0160b9ca3b450115065ef7b192cbbd02632c4a16f9e387474b84616"
+    },
+    {
       "name": "shrug",
       "version": "1.2",
       "description": "Typing the word shrug sends a shrug",
