@@ -1,7 +1,7 @@
 --[[irkki
 name = "otr"
-version = "1.2"
-description = "Controls OTR private conversations using Irkki's built-in encryption"
+version = "1.3"
+description = "Controls OTR and Signal private conversations using Irkki's built-in encryption"
 permissions = ["encryption"]
 ]]
 
@@ -11,11 +11,11 @@ if type(irkki.otr) ~= "function" then
   error("otr needs an Irkki build with the irkki.otr API and an OTR backend")
 end
 
-local usage = "/otr start|status|verify <full fingerprint>|trust|stop|off"
+local usage = "/otr start [otr|signal]|status|verify <fingerprint or safety number>|trust|stop|off"
 
 irkki.command("/otr", {
-  usage = "start|status|verify <full fingerprint>|trust|stop|off",
-  summary = "Control OTR in the selected private query; trust marks the shown fingerprint verified; off allows plaintext",
+  usage = "start [otr|signal]|status|verify <fingerprint or safety number>|trust|stop|off",
+  summary = "Control encryption in the selected private query; start signal needs a build with Signal support; trust marks the shown fingerprint or safety number verified; off allows plaintext",
 }, function(args, ctx)
   local op, rest = args:match("^%s*(%S+)%s*(.-)%s*$")
   if not op then op, rest = "status", "" end
@@ -24,10 +24,18 @@ irkki.command("/otr", {
     irkki.print(usage)
     return
   end
-  if op == "verify" then
+  if op == "start" then
+    rest = rest:lower()
+    if rest ~= "" and rest ~= "otr" and rest ~= "signal" then
+      irkki.print("Use /otr start for OTR, or /otr start signal to use the Signal protocol with this contact.")
+      return
+    end
+  elseif op == "verify" then
     rest = rest:gsub("%s", "")
-    if (#rest ~= 40 and #rest ~= 112) or rest:find("[^%x]") then
-      irkki.print("Compare the full fingerprint with your contact over another trusted channel, then /otr verify <40 hex digits for v3 or 112 for v4>.")
+    local hex = (#rest == 40 or #rest == 112) and not rest:find("[^%x]")
+    local digits = #rest == 60 and not rest:find("%D")
+    if not hex and not digits then
+      irkki.print("Compare the full fingerprint or safety number with your contact over another trusted channel, then /otr verify <40 or 112 hex digits for OTR, or the 60-digit safety number for Signal>.")
       return
     end
   elseif rest ~= "" then

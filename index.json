@@ -41,14 +41,14 @@
     },
     {
       "name": "otr",
-      "version": "1.2",
-      "description": "Controls OTR private conversations using Irkki's built-in encryption",
+      "version": "1.3",
+      "description": "Controls OTR and Signal private conversations using Irkki's built-in encryption",
       "permissions": [
         "encryption"
       ],
       "hosts": [],
       "path": "scripts/otr.lua",
-      "sha256": "dc8f6076b775dfa8cce18efb84a56f361fa433a3ce4d9d095ffbebccb46d2b54"
+      "sha256": "1c6d05b9d23a9beed38924ae2558d3071d2c34b6d1d0c765302e5b894e53a806"
     },
     {
       "name": "shrug",
