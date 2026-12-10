@@ -22,14 +22,13 @@ In Irkki, `/script available` lists these, and `/script install name` downloads 
 | [`urls`](scripts/urls.lua) | Collects every link you see in a read-only window. /urls opens it, /urls clear empties it | none |
 | [`weather`](scripts/weather.lua) | /weather [place] fetches a one-line forecast from wttr.in | `net` (wttr.in) |
 
-## OTRv4 and OTRv3
+## OTR
 
 [`otr.lua`](scripts/otr.lua) enables and controls OTR through Irkki's built-in
-`irkki.otr` API. Build the matching updated client with CGO and `-tags libotrng`
-to prefer v4 and allow v3, or `-tags libotr` for v3 alone. The native libraries
-must be installed; there is no helper process. OTRv4 support is experimental
-while its specification remains a draft.
-Standard release binaries do not include this optional feature. See the
+`irkki.otr` API. Build the matching updated client with CGO and `-tags libotr`.
+The libotr library must be installed. There is no helper process.
+Standard release binaries do not include this optional feature, but the
+`irkki-desktop-otr` downloads do. See the
 [client build instructions](https://github.com/rnocx/irkki/blob/main/docs/development.md#optional-otr-builds)
 and [OTR guide](https://github.com/rnocx/irkki/blob/main/docs/otr.md).
 
@@ -43,11 +42,10 @@ then open a private query:
 /otr verify <the peer's complete fingerprint>
 ```
 
-Compare fingerprints over another trusted channel before verifying: 112 hex
-digits for v4, 40 for v3. Each peer must verify the other. `/otr status` shows
-the negotiated version. Trust is separate for each version. Once
-verified, ordinary messages, `/msg`, `/me`, and script sends use OTR automatically. Channels and relay API connections are not
-supported. An active v4 session rejects v3 traffic until explicitly restarted.
+Compare the 40 hex digit fingerprints over another trusted channel before
+verifying. Each peer must verify the other. Once verified, ordinary messages,
+`/msg`, `/me`, and script sends use OTR automatically. Channels and relay API
+connections are not supported.
 
 ## Signal protocol
 

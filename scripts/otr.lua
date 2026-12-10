@@ -1,6 +1,6 @@
 --[[irkki
 name = "otr"
-version = "1.3"
+version = "1.4"
 description = "Controls OTR and Signal private conversations using Irkki's built-in encryption"
 permissions = ["encryption"]
 ]]
@@ -32,10 +32,10 @@ irkki.command("/otr", {
     end
   elseif op == "verify" then
     rest = rest:gsub("%s", "")
-    local hex = (#rest == 40 or #rest == 112) and not rest:find("[^%x]")
+    local hex = #rest == 40 and not rest:find("[^%x]")
     local digits = #rest == 60 and not rest:find("%D")
     if not hex and not digits then
-      irkki.print("Compare the full fingerprint or safety number with your contact over another trusted channel, then /otr verify <40 or 112 hex digits for OTR, or the 60-digit safety number for Signal>.")
+      irkki.print("Compare the full fingerprint or safety number with your contact over another trusted channel, then /otr verify <40 hex digits for OTR, or the 60-digit safety number for Signal>.")
       return
     end
   elseif rest ~= "" then
