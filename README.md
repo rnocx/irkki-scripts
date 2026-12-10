@@ -16,11 +16,56 @@ In Irkki, `/script available` lists these, and `/script install name` downloads 
 | [`hello`](scripts/hello.lua) | Adds /hello, which greets you in the current buffer | none |
 | [`hide-spam`](scripts/hide-spam.lua) | Hides lines containing words from a list, and squeezes runs of spaces | none |
 | [`mention-log`](scripts/mention-log.lua) | Appends every line that mentions you to logs/mention-log/mentions.log | `log` |
+| [`nowplaying`](scripts/nowplaying.lua) | /np shares the playing track; /np show previews locally | `media` |
 | [`otr`](scripts/otr.lua) | Controls OTR and Signal private conversations; requires an Irkki build with OTR or Signal | `encryption` |
 | [`shrug`](scripts/shrug.lua) | Typing the word shrug sends a shrug | none |
 | [`slap`](scripts/slap.lua) | /slap nick: the classic trout. Add your own aliases in the table below | none |
+| [`sysinfo`](scripts/sysinfo.lua) | /sysinfo shares OS, CPU, GPU, RAM and uptime; /sysinfo show previews locally | `sysinfo` |
 | [`urls`](scripts/urls.lua) | Collects every link you see in a read-only window. /urls opens it, /urls clear empties it | none |
 | [`weather`](scripts/weather.lua) | /weather [place] fetches a one-line forecast from wttr.in | `net` (wttr.in) |
+
+## Now playing
+
+[`nowplaying.lua`](scripts/nowplaying.lua) adds `/np` to share a track's artist,
+title and album in the current channel or query. `/np show` previews locally,
+including paused tracks. If nothing is playing, `/np` reports that locally.
+It queries only when you run the command and never changes playback.
+
+It requires a client build with `irkki.nowplaying` and the `media` permission.
+Install with `/script install nowplaying`, load with `/script load nowplaying`,
+then approve the permission.
+
+| Platform | Media source |
+|---|---|
+| macOS | System Now Playing through MediaRemote, including participating browser players |
+| Linux | MPRIS players on your desktop's D-Bus session; no playerctl dependency |
+| Windows 10 (1809+) and Windows 11 | System Media Transport Controls through built-in Windows PowerShell |
+
+The player must publish media information to the operating system. macOS uses
+a private MediaRemote API through `/usr/bin/osascript`, which Apple may change;
+it does not require player-specific AppleScript automation. Windows and Linux
+prefer a playing session over a paused one. The query runs on the machine
+running Irkki and keeps the original chat destination if you switch buffers.
+
+## Sysinfo
+
+[`sysinfo.lua`](scripts/sysinfo.lua) works on macOS, Linux and Windows in both
+the terminal and desktop clients. It requires a client build with the
+`irkki.sysinfo` API and the `sysinfo` permission; older builds cannot load it.
+
+```
+/script install sysinfo
+/script load sysinfo
+/sysinfo show
+/sysinfo
+```
+
+Approve the permission when loading. `/sysinfo` sends one line to the channel
+or query where you ran it; `/sysinfo show` displays it only to you. The summary
+contains OS and architecture, CPU and logical processor count, detected GPUs,
+total RAM and system uptime. Unavailable fields are omitted. Hostnames, usernames and IP
+addresses are excluded. Collection happens on the machine running Irkki. Linux uses `lspci` for GPU
+names, falling back to PCI identifiers when it is unavailable.
 
 ## OTR
 

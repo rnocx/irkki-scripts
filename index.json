@@ -40,6 +40,17 @@
       "sha256": "2774af59deb47fef5e67a941dcd12fca8ce92529568cbe18bedc0bfc1f930fba"
     },
     {
+      "name": "nowplaying",
+      "version": "1.0",
+      "description": "/np shares the playing track; /np show previews media information locally",
+      "permissions": [
+        "media"
+      ],
+      "hosts": [],
+      "path": "scripts/nowplaying.lua",
+      "sha256": "b9ba4b133fb1657a6593daa1ef4e44e6eaa40da58b0339e538ee348a36c11452"
+    },
+    {
       "name": "otr",
       "version": "1.4",
       "description": "Controls OTR and Signal private conversations using Irkki's built-in encryption",
@@ -67,6 +78,17 @@
       "hosts": [],
       "path": "scripts/slap.lua",
       "sha256": "e4cfe0b74e91294755e1af0708989876e0be93c839f31fabdaef100d34657916"
+    },
+    {
+      "name": "sysinfo",
+      "version": "1.0",
+      "description": "/sysinfo [show] shares OS, CPU, GPU, RAM and uptime; show previews locally",
+      "permissions": [
+        "sysinfo"
+      ],
+      "hosts": [],
+      "path": "scripts/sysinfo.lua",
+      "sha256": "1ad0eced9c3bc68ca94705faa0cdb098ba1dd83b1af36acd6f2c8670c9dc9438"
     },
     {
       "name": "urls",
